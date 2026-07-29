@@ -7,6 +7,7 @@
 }
 
 .option {
+  min-height: 44px;
   padding: var(--spacing-xs) var(--spacing-md);
   border: none;
   border-radius: var(--radius-sm);

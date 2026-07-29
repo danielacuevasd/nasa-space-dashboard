@@ -14,6 +14,7 @@ function PhotoCard({ photo, onClick }: PhotoCardProps) {
         src={photo.img_src}
         alt={`Foto de ${photo.rover.name} tomada por la cámara ${photo.camera.full_name}`}
         loading="lazy"
+        decoding="async"
       />
       <span className={styles.camera}>{photo.camera.name}</span>
     </button>

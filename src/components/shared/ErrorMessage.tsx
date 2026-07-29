@@ -5,7 +5,11 @@ interface ErrorMessageProps {
 }
 
 function ErrorMessage({ message }: ErrorMessageProps) {
-  return <p className={styles.error}>{message}</p>
+  return (
+    <p className={styles.error} role="alert">
+      {message}
+    </p>
+  )
 }
 
 export default ErrorMessage

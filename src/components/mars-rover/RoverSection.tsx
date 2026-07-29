@@ -1,25 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import Lightbox from 'yet-another-react-lightbox'
 import 'yet-another-react-lightbox/styles.css'
 import RoverSelector from './RoverSelector'
-import RoverDatePicker from './RoverDatePicker'
 import PhotoGrid, { PhotoGridSkeleton } from './PhotoGrid'
+import DatePicker from '../shared/DatePicker'
 import ErrorMessage from '../shared/ErrorMessage'
-import { useMarsRoverPhotos } from '../../hooks/useMarsRoverPhotos'
+import SectionCard from '../shared/SectionCard'
+import { marsRoverPhotosQueryOptions, useMarsRoverPhotos } from '../../hooks/useMarsRoverPhotos'
+import { addDays, getToday } from '../../lib/date'
+import { describeError } from '../../lib/errors'
 import type { RoverName } from '../../types/marsRover'
 import styles from './RoverSection.module.css'
 
 const ROVER_LANDING_DATES: Record<RoverName, string> = {
   curiosity: '2012-08-06',
   perseverance: '2021-02-18',
-}
-
-function getToday() {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${year}-${month}-${day}`
 }
 
 function RoverSection() {
@@ -29,28 +25,41 @@ function RoverSection() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   const { data: photos, isLoading, isError, error } = useMarsRoverPhotos(rover, earthDate)
+  const queryClient = useQueryClient()
+
+  useEffect(() => {
+    const previousDay = addDays(earthDate, -1)
+    if (previousDay >= ROVER_LANDING_DATES[rover]) {
+      void queryClient.prefetchQuery(marsRoverPhotosQueryOptions(rover, previousDay))
+    }
+  }, [earthDate, rover, queryClient])
 
   return (
-    <section className={styles.section}>
-      <header className={styles.header}>
-        <h2 className={styles.title}>Mars Rover Photos</h2>
-        <div className={styles.controls}>
+    <SectionCard
+      title="Mars Rover Photos"
+      isLoading={isLoading}
+      controls={
+        <>
           <RoverSelector value={rover} onChange={setRover} />
-          <RoverDatePicker
+          <DatePicker
             value={earthDate}
             onChange={setEarthDate}
             min={ROVER_LANDING_DATES[rover]}
             max={today}
+            label="Fecha terrestre para las fotos del rover"
           />
-        </div>
-      </header>
-
-      {isLoading && <PhotoGridSkeleton />}
+        </>
+      }
+    >
+      {isLoading && (
+        <>
+          <span className="sr-only">Cargando fotos...</span>
+          <PhotoGridSkeleton />
+        </>
+      )}
 
       {isError && (
-        <ErrorMessage
-          message={`No se pudieron cargar las fotos: ${error instanceof Error ? error.message : 'Error desconocido'}`}
-        />
+        <ErrorMessage message={`No se pudieron cargar las fotos: ${describeError(error)}`} />
       )}
 
       {photos && photos.length === 0 && (
@@ -59,9 +68,7 @@ function RoverSection() {
         </p>
       )}
 
-      {photos && photos.length > 0 && (
-        <PhotoGrid photos={photos} onPhotoClick={setLightboxIndex} />
-      )}
+      {photos && photos.length > 0 && <PhotoGrid photos={photos} onPhotoClick={setLightboxIndex} />}
 
       <Lightbox
         open={lightboxIndex !== null}
@@ -72,7 +79,7 @@ function RoverSection() {
           alt: `Foto de ${photo.rover.name} tomada por la cámara ${photo.camera.full_name}`,
         }))}
       />
-    </section>
+    </SectionCard>
   )
 }
 

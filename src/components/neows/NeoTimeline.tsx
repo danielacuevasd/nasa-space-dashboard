@@ -48,7 +48,11 @@ function NeoTimeline({ asteroids }: NeoTimelineProps) {
   const hazardousAsteroids = asteroids.filter((asteroid) => asteroid.isPotentiallyHazardous)
 
   return (
-    <div className={styles.chart}>
+    <div
+      className={styles.chart}
+      role="img"
+      aria-label="Gráfico de distancia de aproximación de cada asteroide en distancias lunares a lo largo de los 7 días del rango seleccionado. El detalle completo de cada asteroide está disponible en la lista debajo del gráfico."
+    >
       <ResponsiveContainer width="100%" height={320}>
         <ScatterChart margin={{ top: 16, right: 16, bottom: 24, left: 8 }}>
           <CartesianGrid stroke={colors.border.subtle} strokeDasharray="4 4" />

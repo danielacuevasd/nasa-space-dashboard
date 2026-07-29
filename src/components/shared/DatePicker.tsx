@@ -1,21 +1,25 @@
-import styles from './NeoDatePicker.module.css'
+import styles from './DatePicker.module.css'
 
-interface NeoDatePickerProps {
+interface DatePickerProps {
   value: string
   onChange: (date: string) => void
   max: string
+  min?: string
+  label: string
 }
 
-function NeoDatePicker({ value, onChange, max }: NeoDatePickerProps) {
+function DatePicker({ value, onChange, max, min, label }: DatePickerProps) {
   return (
     <input
       type="date"
       className={styles.dateInput}
       value={value}
+      min={min}
       max={max}
+      aria-label={label}
       onChange={(event) => onChange(event.target.value)}
     />
   )
 }
 
-export default NeoDatePicker
+export default DatePicker

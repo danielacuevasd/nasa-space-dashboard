@@ -9,7 +9,8 @@ export function cleanApodExplanation(explanation: string): string {
     explanation.lastIndexOf('?'),
   )
 
-  const isAlreadyAtEnd = lastPunctuationIndex === -1 || lastPunctuationIndex === explanation.length - 1
+  const isAlreadyAtEnd =
+    lastPunctuationIndex === -1 || lastPunctuationIndex === explanation.length - 1
   if (isAlreadyAtEnd) {
     return explanation
   }

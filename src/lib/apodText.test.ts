@@ -4,7 +4,7 @@ import { cleanApodExplanation } from './apodText'
 describe('cleanApodExplanation', () => {
   it('strips a trailing generator/tool credit line scraped from the NASA page', () => {
     const raw =
-      "A flying saucer from outer space crash-landed in the Utah desert after being tracked by radar and chased by helicopters. The year was 2004, and no space aliens were involved.    Almost Hyperspace: Random APOD Generator"
+      'A flying saucer from outer space crash-landed in the Utah desert after being tracked by radar and chased by helicopters. The year was 2004, and no space aliens were involved.    Almost Hyperspace: Random APOD Generator'
 
     expect(cleanApodExplanation(raw)).toBe(
       'A flying saucer from outer space crash-landed in the Utah desert after being tracked by radar and chased by helicopters. The year was 2004, and no space aliens were involved.',

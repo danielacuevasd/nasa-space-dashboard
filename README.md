@@ -21,23 +21,28 @@ Dashboard interactivo que consume tres APIs públicas de la NASA (APOD, Mars Rov
 ## Features
 
 ### Astronomy Picture of the Day (APOD)
+
 Imagen o video astronómico del día, con selector de fecha para explorar el archivo histórico de la NASA.
 
 ### Mars Rover Photos
+
 Galería de fotos tomadas por los rovers Curiosity y Perseverance, filtrable por fecha terrestre, con lightbox para ver las imágenes en detalle.
 
 ### Asteroides cercanos (NeoWs)
+
 Visualización de asteroides que se aproximan a la Tierra en un rango de 7 días, con gráfico de distancia (en distancias lunares) y detalle individual de cada objeto, incluyendo alerta visual para los potencialmente peligrosos.
 
 ## Cómo correrlo localmente
 
 1. Clonar el repositorio
+
    ```bash
    git clone <url-del-repositorio>
    cd nasa-space-dashboard
    ```
 
 2. Instalar dependencias
+
    ```bash
    npm install
    ```
@@ -45,6 +50,7 @@ Visualización de asteroides que se aproximan a la Tierra en un rango de 7 días
 3. Obtener una API key gratuita de NASA en [api.nasa.gov](https://api.nasa.gov)
 
 4. Crear un archivo `.env` en la raíz con:
+
    ```
    VITE_NASA_API_KEY=tu_key_aca
    ```

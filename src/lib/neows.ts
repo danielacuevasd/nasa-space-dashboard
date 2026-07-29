@@ -1,14 +1,10 @@
+import { addDays } from './date'
 import type { NearEarthObject, NeoWsFeedResponse } from '../types/neows'
 
-const FEED_RANGE_DAYS = 7
+export const FEED_RANGE_DAYS = 7
 
 export function getFeedEndDate(startDate: string): string {
-  const [year, month, day] = startDate.split('-').map(Number)
-  const end = new Date(year, month - 1, day + FEED_RANGE_DAYS)
-  const endYear = end.getFullYear()
-  const endMonth = String(end.getMonth() + 1).padStart(2, '0')
-  const endDay = String(end.getDate()).padStart(2, '0')
-  return `${endYear}-${endMonth}-${endDay}`
+  return addDays(startDate, FEED_RANGE_DAYS)
 }
 
 export function flattenNeoWsFeed(feed: NeoWsFeedResponse): NearEarthObject[] {
