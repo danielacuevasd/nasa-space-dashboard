@@ -25,3 +25,60 @@ export function flattenNeoWsFeed(feed: NeoWsFeedResponse): NearEarthObject[] {
     })
     .sort((a, b) => a.approachDate.localeCompare(b.approachDate))
 }
+
+/** "(2018 FQ4)" → "2018 FQ4"; numbered names like "33342 (1998 WT24)" stay as they are. */
+export function displayAsteroidName(name: string): string {
+  const match = name.match(/^\((.+)\)$/)
+  return match ? match[1] : name
+}
+
+export function sortByDistance(asteroids: NearEarthObject[]): NearEarthObject[] {
+  return [...asteroids].sort((a, b) => a.missDistanceLunar - b.missDistanceLunar)
+}
+
+export interface DailyApproachCount {
+  date: string
+  count: number
+  hazardousCount: number
+}
+
+/** One entry per day of the feed's window, days without approaches included. */
+export function countApproachesByDay(
+  asteroids: NearEarthObject[],
+  startDate: string,
+): DailyApproachCount[] {
+  const days: DailyApproachCount[] = []
+  for (let date = startDate; date <= getFeedEndDate(startDate); date = addDays(date, 1)) {
+    const ofDay = asteroids.filter((asteroid) => asteroid.approachDate === date)
+    days.push({
+      date,
+      count: ofDay.length,
+      hazardousCount: ofDay.filter((asteroid) => asteroid.isPotentiallyHazardous).length,
+    })
+  }
+  return days
+}
+
+export interface AsteroidSummary {
+  total: number
+  /** Potentially hazardous asteroids, closest first. */
+  hazardous: NearEarthObject[]
+  closest?: NearEarthObject
+  minPerDay: number
+  maxPerDay: number
+}
+
+export function summarizeAsteroids(
+  asteroids: NearEarthObject[],
+  startDate: string,
+): AsteroidSummary {
+  const byDistance = sortByDistance(asteroids)
+  const perDay = countApproachesByDay(asteroids, startDate).map((day) => day.count)
+  return {
+    total: asteroids.length,
+    hazardous: byDistance.filter((asteroid) => asteroid.isPotentiallyHazardous),
+    closest: byDistance[0],
+    minPerDay: Math.min(...perDay),
+    maxPerDay: Math.max(...perDay),
+  }
+}

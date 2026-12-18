@@ -1,0 +1,164 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.mediaLink {
+  display: block;
+  overflow: hidden;
+}
+
+.media,
+.mediaSkeleton {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--color-bg-base);
+}
+
+.media {
+  transition: transform var(--transition-slow);
+}
+
+.mediaLink:hover .media {
+  transform: scale(1.03);
+}
+
+.mediaSkeleton {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-bg-surface) 25%,
+    var(--color-bg-surface-elevated) 50%,
+    var(--color-bg-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) 20px 20px;
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--color-accent-cyan);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.date {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.date::first-letter {
+  text-transform: uppercase;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.links {
+  display: flex;
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-xs);
+  font-size: 0.8125rem;
+}
+
+.links a {
+  color: var(--color-accent-violet);
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: #c4b5fd;
+  text-decoration: underline;
+}
+
+/* Phones: a compact horizontal card, thumbnail beside the text. */
+@media (max-width: 760px) {
+  .card {
+    flex-direction: row;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .mediaLink,
+  .mediaSkeleton {
+    flex: none;
+    width: 104px;
+    height: 104px;
+    border-radius: 10px;
+  }
+
+  .media {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .body {
+    padding: 0;
+    gap: var(--spacing-xs);
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .description {
+    font-size: 0.75rem;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  .date {
+    display: none;
+  }
+
+  .links {
+    font-size: 0.75rem;
+    padding-top: 0;
+  }
+}

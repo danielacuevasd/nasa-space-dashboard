@@ -1,0 +1,94 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+}
+
+.arrow,
+.today {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.today {
+  padding: 0 var(--spacing-sm);
+  color: var(--color-accent-violet);
+}
+
+.arrow:hover:not(:disabled),
+.today:hover {
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-text-primary);
+}
+
+.arrow:disabled {
+  color: var(--color-border-accent);
+  cursor: default;
+}
+
+/* The native date input covers the visible label, so a click anywhere opens the picker. */
+.field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-accent-violet);
+  cursor: pointer;
+}
+
+.field:focus-within {
+  outline: 2px solid var(--color-accent-violet);
+  outline-offset: 2px;
+}
+
+.label {
+  color: var(--color-text-primary);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .arrow,
+  .today,
+  .field {
+    height: 44px;
+    min-width: 44px;
+  }
+}

@@ -1,0 +1,104 @@
+.chips {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.chip:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-accent);
+}
+
+.chipActive,
+.chipActive:hover {
+  background-color: var(--color-violet-tint);
+  border-color: var(--color-accent-violet);
+  color: var(--color-text-primary);
+}
+
+.chipCount {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.chipActive .chipCount {
+  color: var(--color-text-secondary);
+}
+
+.moreTile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  aspect-ratio: 4 / 3;
+  border: 1px dashed var(--color-border-accent);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: #c4b5fd;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.moreTile:hover {
+  background-color: var(--color-violet-tint);
+  border-color: var(--color-accent-violet);
+}
+
+.moreCount {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.linkButton {
+  padding: var(--spacing-xs) 0;
+  border: none;
+  background: none;
+  color: var(--color-accent-violet);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  color: #c4b5fd;
+}
+
+@media (pointer: coarse) {
+  .chip {
+    min-height: 44px;
+  }
+}
