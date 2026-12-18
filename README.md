@@ -51,6 +51,8 @@ Las fotos vienen de los feeds de imágenes en bruto de JPL (`mars.nasa.gov/api/v
 
 Asteroides que se acercan a la Tierra en los 8 días desde la fecha del panel: un gráfico de acercamientos por día (en ámbar los días con alguno potencialmente peligroso) y una tabla ordenada por distancia, con vista "Más cercanos" o solo "Peligrosos". Las distancias se expresan en DL (distancia Tierra–Luna, 384.400 km).
 
+Es la única fuente que requiere API key. El navegador no llama a `api.nasa.gov` directamente: pide `/api/neows`, un proxy en el servidor que agrega la key, valida el rango de fechas (máximo 7 días) y borra la key de los enlaces que NASA devuelve en la respuesta. En producción es una función de Vercel (`api/neows.ts`); en desarrollo, un middleware de Vite (`vite.config.ts`). Ambos usan la misma lógica de `server/neowsProxy.ts`.
+
 ## Cómo correrlo localmente
 
 1. Clonar el repositorio
@@ -71,13 +73,25 @@ Asteroides que se acercan a la Tierra en los 8 días desde la fecha del panel: u
 4. Crear un archivo `.env` en la raíz con:
 
    ```
-   VITE_NASA_API_KEY=tu_key_aca
+   NASA_API_KEY=tu_key_aca
    ```
+
+   Sin el prefijo `VITE_`: la key solo la lee el servidor de desarrollo y nunca se incluye en el JavaScript del navegador.
 
 5. Correr el proyecto
    ```bash
    npm run dev
    ```
+
+## Deploy en Vercel
+
+El proyecto está listo para Vercel: detecta Vite automáticamente y publica `api/neows.ts` como función.
+
+1. En [vercel.com](https://vercel.com), **Add New → Project** e importar este repositorio de GitHub.
+2. En **Environment Variables**, agregar `NASA_API_KEY` con la API key de NASA.
+3. **Deploy**.
+
+Cada push a `main` publica en producción, y cada push a otra rama o pull request genera una vista previa. Las respuestas del proxy se cachean una hora en el CDN de Vercel (`s-maxage=3600`), así que muchas visitas para la misma fecha consumen una sola petición a NASA.
 
 ## Decisiones técnicas
 
@@ -85,6 +99,7 @@ Asteroides que se acercan a la Tierra en los 8 días desde la fecha del panel: u
 - **CSS Modules + tokens de diseño centralizados**: la paleta y el sistema de espaciado viven en `tokens.ts` y se exponen como CSS custom properties en `global.css`, evitando valores hardcodeados repetidos entre componentes.
 - **Manejo cuidadoso de zonas horarias**: las fechas se calculan con componentes de fecha local en vez de `toISOString()` (que convierte a UTC), evitando bugs de "día equivocado" al consultar las APIs de la NASA.
 - **Recharts con colores desde `tokens.ts`, no CSS variables**: los atributos SVG que usa la librería no siempre resuelven bien `var(--...)`, así que los colores del gráfico se toman directo de la fuente de tokens en TypeScript.
+- **Proxy para la API key**: en una app estática cualquier variable `VITE_*` termina visible en el bundle; con el proxy de `/api/neows` la key queda solo en el servidor.
 - **Normalización de las fotos de Marte**: cada rover usa un feed de JPL con un formato distinto; `src/lib/marsRawImages.ts` los convierte a un único tipo `MarsRoverPhoto`, así los componentes no dependen de la fuente.
 - **Accesibilidad**: estados de foco visibles y consistentes en todos los elementos interactivos (navegación por teclado), verificados explícitamente durante el desarrollo.
 - **Diseño responsive sin breakpoints rígidos**: grillas con `auto-fill`/`minmax` y comportamiento adaptativo en gráficos, en vez de reglas fijas por dispositivo.
