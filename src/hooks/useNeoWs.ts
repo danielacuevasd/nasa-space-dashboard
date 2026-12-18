@@ -1,16 +1,18 @@
 import { useQuery } from '@tanstack/react-query'
-import { fetchFromNasa } from '../lib/api'
+import { fetchJson } from '../lib/api'
 import { flattenNeoWsFeed, getFeedEndDate } from '../lib/neows'
 import type { NeoWsFeedResponse } from '../types/neows'
 
 export function neoWsQueryOptions(startDate: string) {
   return {
     queryKey: ['neows', startDate],
-    queryFn: () =>
-      fetchFromNasa<NeoWsFeedResponse>('/neo/rest/v1/feed', {
-        start_date: startDate,
-        end_date: getFeedEndDate(startDate),
-      }),
+    queryFn: () => {
+      // Same-origin proxy (api/neows.ts) keeps the NASA API key off the client.
+      const url = new URL('/api/neows', window.location.origin)
+      url.searchParams.set('start_date', startDate)
+      url.searchParams.set('end_date', getFeedEndDate(startDate))
+      return fetchJson<NeoWsFeedResponse>(url)
+    },
   }
 }
 

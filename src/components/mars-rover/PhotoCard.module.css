@@ -1,12 +1,13 @@
 .card {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: block;
   padding: 0;
-  background-color: var(--color-bg-surface);
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-bg-base);
   border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  cursor: pointer;
+  cursor: zoom-in;
   transition:
     box-shadow var(--transition-base),
     border-color var(--transition-base);
@@ -19,15 +20,29 @@
 }
 
 .image {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.card:hover .image {
+  transform: scale(1.04);
 }
 
 .camera {
-  padding: var(--spacing-xs) var(--spacing-sm);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
+  position: absolute;
+  left: var(--spacing-sm);
+  bottom: var(--spacing-sm);
+  max-width: calc(100% - 16px);
+  padding: 3px var(--spacing-sm);
+  border-radius: 6px;
+  background-color: rgba(11, 13, 23, 0.82);
+  color: var(--color-text-primary);
   font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

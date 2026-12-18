@@ -34,6 +34,12 @@ export const colors = {
   border: {
     subtle: '#232741',
     accent: '#3d3466',
+    warning: '#4a3a12',
+  },
+
+  // Gráficos
+  chart: {
+    bar: '#6d5bd0',
   },
 } as const
 
@@ -50,6 +56,7 @@ export const spacing = {
 export const typography = {
   fontFamily: {
     body: "'Inter', system-ui, sans-serif",
+    display: "'Space Grotesk', 'Inter', system-ui, sans-serif",
     mono: "'JetBrains Mono', 'Fira Code', monospace", // para datos/números, refuerza el aire científico
   },
   fontSize: {

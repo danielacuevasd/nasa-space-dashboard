@@ -2,4 +2,31 @@
   margin: 0;
   color: var(--color-text-secondary);
   font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  border: 1px dashed var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.emptyAction {
+  min-height: 40px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface-elevated);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.emptyAction:hover {
+  border-color: var(--color-accent-violet);
 }

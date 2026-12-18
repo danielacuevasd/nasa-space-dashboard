@@ -1,0 +1,90 @@
+.scroller {
+  overflow-x: auto;
+  min-width: 0;
+}
+
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table thead th {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover th,
+.table tbody tr:hover td {
+  background-color: var(--color-bg-surface-elevated);
+}
+
+.table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.nameCell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.secondary {
+  color: var(--color-text-secondary);
+}
+
+.badge {
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background-color: var(--color-warning-tint);
+  color: var(--color-warning);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+/* Phones: name, date and distance fit without sideways scrolling. */
+@media (max-width: 760px) {
+  .table {
+    min-width: 0;
+  }
+
+  .table th,
+  .table td {
+    padding-inline: var(--spacing-sm);
+  }
+
+  .table .optional {
+    display: none;
+  }
+
+  /* Long names wrap, with the badge on its own line, so distance stays in view. */
+  .table .name {
+    white-space: normal;
+  }
+
+  .nameCell {
+    flex-wrap: wrap;
+    gap: var(--spacing-xs) var(--spacing-sm);
+  }
+}
